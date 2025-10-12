@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* BEIGE / GRAY THEME */
+    --background: 40 30% 95%;       /* Soft beige/light gray background */
+    --foreground: 30 10% 20%;       /* Dark gray text */
+
+    /* Glass card - semi-transparent */
+    --card: 0 0% 100%;              /* white glass */
+    --card-foreground: 30 10% 20%;  /* dark text */
+
+    /* Primary - muted beige accent */
+    --primary: 40 40% 80%;          /* light beige accent */
+    --primary-foreground: 30 10% 20%;
+
+    /* Secondary - soft gray accent */
+    --secondary: 210 10% 85%;       /* light gray accent */
+    --secondary-foreground: 30 10% 20%;
+
+    /* Accent - soft muted blue-gray */
+    --accent: 210 20% 70%;
+    --accent-foreground: 30 10% 20%;
+
+    /* Muted elements */
+    --muted: 40 20% 90%;            /* very light gray */
+    --muted-foreground: 30 10% 40%;
+
+    /* Borders and inputs */
+    --border: 40 10% 80%;
+    --input: 40 10% 90%;
+    --ring: 40 40% 80%;
+
+    /* Destructive (red alerts) */
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Popover / overlays */
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 10% 20%;
+
+    /* Rounded corners */
+    --radius: 1rem;
+
+    /* Gradient stops */
+    --gradient-start: 40 30% 90%;
+    --gradient-middle: 40 30% 85%;
+    --gradient-end: 210 20% 85%;
+
+    /* Glass effect */
+    --glass-bg: 255 255 255 / 0.7;
+    --glass-border: 255 255 255 / 0.2;
+  }
+
+  .dark {
+    /* Dark mode - gray tones */
+    --background: 210 20% 12%;       /* dark gray background */
+    --foreground: 40 10% 95%;        /* light gray text */
+
+    --card: 210 20% 15%;
+    --card-foreground: 40 10% 95%;
+
+    --primary: 40 40% 70%;
+    --primary-foreground: 40 10% 95%;
+
+    --secondary: 210 20% 50%;
+    --secondary-foreground: 40 10% 95%;
+
+    --accent: 210 30% 60%;
+    --accent-foreground: 40 10% 95%;
+
+    --muted: 210 20% 20%;
+    --muted-foreground: 40 10% 60%;
+
+    --border: 210 20% 25%;
+    --input: 210 20% 20%;
+    --ring: 210 30% 60%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --popover: 210 20% 15%;
+    --popover-foreground: 40 10% 95%;
+
+    --gradient-start: 210 20% 15%;
+    --gradient-middle: 210 20% 20%;
+    --gradient-end: 210 30% 25%;
+
+    --glass-bg: 210 20% 15% / 0.7;
+    --glass-border: 255 255 255 / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    border: var(--border);
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* GLASSMORPHISM UTILITIES */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(30, 30, 40, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradient background */
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)),
+      hsl(var(--gradient-middle)),
+      hsl(var(--gradient-end))
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
